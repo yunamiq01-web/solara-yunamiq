@@ -15,6 +15,7 @@ import { canAccessGallery } from "@/lib/access"
 import { formatUploadDate, timeAgo } from "@/lib/format"
 import { useFavorites } from "@/hooks/use-favorites"
 import { copyLinkAction, openGalleryAction } from "@/app/actions"
+import { RichTextView } from "@/components/shared/rich-text-view"
 
 function Skeleton({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`animate-pulse rounded-md bg-white/8 ${className}`} />
@@ -221,7 +222,7 @@ function MediaItem({
         key={url}
         src={url}
         alt={alt}
-        className={className}  // 🔧 FIX: ไม่ใส่ opacity transition สำหรับ GIF
+        className={className}  // 🔧 FIX: ไม่ใส่ opacity transition ��ำหรับ GIF
         loading={isFirst ? "eager" : "lazy"}
         onLoad={onLoad}
         onError={onError}
@@ -377,7 +378,7 @@ function FullscreenViewer({
             <button
               onClick={(e) => { e.stopPropagation(); setZoom((z) => Math.min(4, z + 0.5)) }}
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all"
-              aria-label="ซูมเข��า"
+              aria-label="ซูมเ����า"
             >
               <ZoomIn size={15} />
             </button>
@@ -1057,9 +1058,17 @@ export function GalleryDetailModal({
               </div>
 
               {gallery.description && hasAccess && (
-                <p className="text-sm text-zinc-400 leading-relaxed mb-3 whitespace-pre-line">
-                  {gallery.description}
-                </p>
+                <div
+                  className="mb-3 text-sm text-zinc-400"
+                  style={{ ["--rtv-fade" as string]: "#0f0f11" } as React.CSSProperties}
+                >
+                  <RichTextView
+                    html={gallery.description}
+                    collapsible
+                    maxHeightPx={280}
+                    plainTextClassName="text-sm text-zinc-400 leading-relaxed whitespace-pre-line"
+                  />
+                </div>
               )}
               {gallery.description && !hasAccess && (
                 <div className="mb-3 px-3 py-2 rounded-lg bg-white/4 border border-white/8 flex items-center gap-2">

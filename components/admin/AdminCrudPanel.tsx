@@ -25,6 +25,7 @@ import type {
   UpdateLinkInput,
 } from "@/lib/validate"
 import GalleryUrlManager from "@/components/ui/GalleryUrlManager"
+import { RichTextEditor } from "@/components/shared/rich-text-editor"
 import {
   actionCreateGallery,
   actionUpdateGallery,
@@ -259,14 +260,16 @@ function GalleryForm({
         />
       </div>
 
-      {/* Description */}
+      {/* Description — Rich Text (v4): แนบรูป, จัดรูปแบบ, ลิงก์, ตาราง ฯลฯ */}
       <div>
         <label className={labelCls}>Description</label>
-        <textarea
-          className={inputCls + " min-h-[80px] resize-y"}
+        <RichTextEditor
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="Optional description..."
+          onChange={(html) => setDescription(html)}
+          placeholder="คำอธิบาย Gallery — รองรับรูป/ลิงก์/รูปแบบตัวอักษร..."
+          maxChars={50_000}
+          variant="compact"
+          minHeight="180px"
         />
       </div>
 
@@ -782,7 +785,7 @@ function GalleriesTab({
         </div>
       )}
 
-      {/* ── EDIT ──────────────────────────────────────────────────────────── */}
+      {/* ── EDIT ───────────────────────��──────────────────────────────────── */}
       {subTab === "edit" && editTarget && (
         <div className="max-w-xl">
           <GalleryForm
