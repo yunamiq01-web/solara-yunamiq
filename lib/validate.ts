@@ -33,6 +33,10 @@ const ShortText = (label: string) =>
 const LongText = (label: string) =>
   z.string().trim().min(0).max(2000, `${label} ยาวเกิน 2,000 ตัวอักษร`)
 
+// Rich HTML description — ยาวได้มากกว่า plain text เพราะเก็บ tag + style
+const RichText = (label: string) =>
+  z.string().trim().min(0).max(50000, `${label} ยาวเกิน 50,000 ตัวอักษร`)
+
 const RoleNameEnum = z.enum([
   "69Bath",
   "99Bath",
@@ -47,7 +51,7 @@ const HierarchyLevel = z.number().int().min(1).max(5)
 
 export const CreateGallerySchema = z.object({
   title: ShortText("title"),
-  description: LongText("description"),
+  description: RichText("description"),
   /** thumbnail URL — ถ้าใช้ images แนะนำให้ส่งรูปแรกของ images มาที่นี่ด้วยเพื่อความเร็ว */
   thumbnail: z
     .string()
@@ -67,7 +71,7 @@ export type CreateGalleryInput = z.infer<typeof CreateGallerySchema>
 export const UpdateGallerySchema = z
   .object({
     title: ShortText("title").optional(),
-    description: LongText("description").optional(),
+    description: RichText("description").optional(),
     thumbnail: z.string().trim().optional(),
     images: z.array(z.string().trim()).optional(),
     tags: z.array(z.string().trim().min(1)).max(20).optional(),

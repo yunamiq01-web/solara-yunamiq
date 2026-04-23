@@ -15,6 +15,7 @@ import { canAccessGallery } from "@/lib/access"
 import { formatUploadDate, timeAgo } from "@/lib/format"
 import { useFavorites } from "@/hooks/use-favorites"
 import { copyLinkAction, openGalleryAction } from "@/app/actions"
+import { DescriptionView } from "./description-view"
 
 function Skeleton({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`animate-pulse rounded-md bg-white/8 ${className}`} />
@@ -148,7 +149,7 @@ function LinkRow({ link, galleryId, session, idx }: {
         </button>
       )}
       <button onClick={handleCopy} disabled={busy || !link.is_active || isRoleLocked}
-        aria-label={copied ? "Copied!" : "ค��ดลอกลิงก์"}
+        aria-label={copied ? "Copied!" : "ค���ดลอกลิงก์"}
         className={`shrink-0 p-2 rounded-lg transition-all active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed ${
           copied ? "bg-emerald-500/20 text-emerald-400" : "text-zinc-400 hover:text-white hover:bg-white/10"
         }`}>
@@ -377,7 +378,7 @@ function FullscreenViewer({
             <button
               onClick={(e) => { e.stopPropagation(); setZoom((z) => Math.min(4, z + 0.5)) }}
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all"
-              aria-label="ซูมเข��า"
+              aria-label="ซูมเ����า"
             >
               <ZoomIn size={15} />
             </button>
@@ -1057,9 +1058,7 @@ export function GalleryDetailModal({
               </div>
 
               {gallery.description && hasAccess && (
-                <p className="text-sm text-zinc-400 leading-relaxed mb-3 whitespace-pre-line">
-                  {gallery.description}
-                </p>
+                <DescriptionView description={gallery.description} />
               )}
               {gallery.description && !hasAccess && (
                 <div className="mb-3 px-3 py-2 rounded-lg bg-white/4 border border-white/8 flex items-center gap-2">

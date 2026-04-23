@@ -25,6 +25,7 @@ import type {
   UpdateLinkInput,
 } from "@/lib/validate"
 import GalleryUrlManager from "@/components/ui/GalleryUrlManager"
+import { RichTextEditor } from "./rich-text-editor"
 import {
   actionCreateGallery,
   actionUpdateGallery,
@@ -259,15 +260,19 @@ function GalleryForm({
         />
       </div>
 
-      {/* Description */}
+      {/* Description — rich HTML editor (image, formatting, spoiler, emoji) */}
       <div>
         <label className={labelCls}>Description</label>
-        <textarea
-          className={inputCls + " min-h-[80px] resize-y"}
+        <RichTextEditor
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="Optional description..."
+          onChange={setDescription}
+          placeholder="เขียนรายละเอียด... รองรับรูปภาพ, หัวข้อ, ลิงก์, Spoiler, Emoji"
+          minHeight={180}
+          maxHeight={420}
         />
+        <p className="mt-1.5 text-[10px] text-zinc-500">
+          รองรับ HTML แบบ allowlist · กด Ctrl+B/I/U · คลิก 🖼 เพื่อแนบรูป · คลิก ▸ เพื่อใส่ Spoiler
+        </p>
       </div>
 
       {/* Thumbnail / Images — GalleryUrlManager จัดการทั้งหมด */}
